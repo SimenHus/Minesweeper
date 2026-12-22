@@ -16,6 +16,9 @@ void actionCallback(Board &board, const crow::json::rvalue &msg) {
     if (msg["action"].s() == "reveal") {
         board.reveal(row, col);
     }
+    else if (msg["action"].s() == "chord") {
+        board.chording(row, col);
+    }
     else if (msg["action"].s() == "flag") {
         board.flag(row, col);
     }

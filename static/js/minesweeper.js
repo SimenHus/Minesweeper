@@ -62,9 +62,17 @@ function buildBoard(rows, cols) {
             cell.dataset.col = col;
             cell.setAttribute("aria-label", `Row ${row}, column ${col}, hidden`);
 
+
             cell.addEventListener("click", () => {
-                sendAction("reveal", row, col);
+                const currentCell = state.cells[row]?.[col];
+
+                if (currentCell?.revealed) {
+                    sendAction("chord", row, col);
+                } else {
+                    sendAction("reveal", row, col);
+                }
             });
+
 
             cell.addEventListener("contextmenu", (event) => {
                 event.preventDefault();

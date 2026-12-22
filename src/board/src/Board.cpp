@@ -27,12 +27,25 @@ bool Board::isInbound_(size_t row, size_t col) {
     return true;
 }
 
+void Board::reveal(size_t index) {
+    size_t row;
+    size_t col;
+    {
+        std::lock_guard<std::mutex> lock(mtx);
+        auto [r, c] = getCoords_(index);
+        row = r;
+        col = c;
+    }
+    return reveal(row, col);
+}
+
 void Board::reveal(size_t row, size_t col) {
     if (firstClick_) {
         generateBoard(row, col);
         firstClick_ = false;
     }
 
+    bool autoChord = false; // Check if auto-chording and handle possible deadlock
     { // Encapsulate lock
         std::lock_guard<std::mutex> lock(mtx);
         Cell &cell = getCell_(row, col);
@@ -42,10 +55,14 @@ void Board::reveal(size_t row, size_t col) {
         cell.is_revealed = true;
     
         // Check if mine and handle
+        if (cell.adjacent_mines == 0) {
+            autoChord = true;
+        }
     }
 
-    if (cell.adjacent_mines == 0) {
-        chording(row, col); //DEADLOCK
+    // Detected no adjacent mines, perform auto-chording
+    if (autoChord) {
+        chording(row, col); // No deadlock since lock is released
     }
 }
 
@@ -74,7 +91,30 @@ void Board::flag(size_t row, size_t col) {
 }
 
 void Board::chording(size_t row, size_t col) {
-    std::lock_guard<std::mutex> lock(mtx);
+    std::unordered_set<size_t> region;
+    size_t flagCounter = 0;
+    bool chord;
+    {
+        std::lock_guard<std::mutex> lock(mtx);
+        std::unordered_set<size_t> idx = getSurroundingRegionIndeces_(getCoordIndex_(row, col));
+        for (auto index : idx) { // Add to neighbouring region only cells that have not already been revealed
+            if (!board_[index].is_revealed) {
+                region.insert(index);
+            }
+            if (board_[index].is_flagged) {
+                flagCounter++;
+            }
+        }
+
+        chord = flagCounter == board_[getCoordIndex_(row, col)].adjacent_mines ? true : false; 
+    }
+    // Not enough mines flagged to chord
+    if (!chord) {
+        return;
+    }
+    for (auto index : region) {
+        reveal(index);
+    }
 }
 
 void Board::resetBoard_() {

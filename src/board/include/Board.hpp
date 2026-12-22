@@ -47,6 +47,7 @@ public:
     
     void generateBoard(size_t firstClickRow, size_t firstClickCol);
     void reveal(size_t row, size_t col);
+    void reveal(size_t index);
     void revealAll();
     void flag(size_t row, size_t col);
     void chording(size_t row, size_t col);
