@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minesweeper</title>
+
+
+<link rel="stylesheet" href="/static/css/style.css">
+<script type="module" src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+<div class="app">
+
+    <header>
+        <div class="brand">
+            <span class="brand-icon">🚩</span>
+            <h1>Minesweeper</h1>
+        </div>
+
+    </header>
+
+    <main class="game-panel">
+        <div class="toolbar">
+
+            <div class="control">
+                <label for="boardSize">Size</label>
+                <select id="boardSize">
+                    <option value="9">9 × 9</option>
+                    <option value="12">12 × 12</option>
+                    <option value="16" selected>16 × 16</option>
+                    <option value="20">20 × 20</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="mineCount">Mines</label>
+                <select id="mineCount">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="40" selected>40</option>
+                    <option value="60">60</option>
+                    <option value="99">99</option>
+                </select>
+            </div>
+
+            <button id="newGame" class="btn btn-primary">
+                ▶ New Game
+            </button>
+
+            <button id="revealAll" class="btn btn-primary">
+                Reveal All
+            </button>
+
+            <div class="toolbar-spacer"></div>
+
+            <div class="stat" title="Elapsed time">
+                <span class="stat-icon">◷</span>
+                <span id="timer">00:00</span>
+            </div>
+
+            <div class="stat" title="Remaining flags">
+                <span class="stat-icon">🚩</span>
+                <span id="flags">40</span>
+            </div>
+
+        </div>
+
+        <div class="game-layout">
+            <section>
+                <div class="board-wrap">
+                    <div id="board" class="board"
+                         aria-label="Minesweeper board"></div>
+                </div>
+
+                <div id="gameMessage" class="status-message" role="status">
+                    Start a new game to begin.
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="info-card">
+                    <h2>ⓘ How to play</h2>
+                    <p>
+                        Left-click a tile to reveal it.
+                        Right-click to toggle a flag.
+                        Avoid the mines!
+                    </p>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-tile"></span>
+                            Hidden tile
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-tile">🚩</span>
+                            Flagged tile
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-tile n1">1</span>
+                            Adjacent mine count
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-tile">✹</span>
+                            Mine (when revealed)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h2>Game status</h2>
+                    <p id="gameState">Waiting for a game...</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
